@@ -16,3 +16,10 @@ header), but `crane auth login` receives it as its `-u` argument. Neither value 
 stored-secret defects are reported by category only. The Scorecard caller passes no secrets to
 the organisation's reusable workflow. If the Docker Hub token may be exposed, revoke it in
 Docker Hub and rotate it as described in the README's Owner step.
+
+## Reporting a Vulnerability
+
+Report suspected vulnerabilities privately to security@szlholdings.com,
+or via the GitHub private advisory form:
+
+https://github.com/szl-holdings/registry-mirror/security/advisories/new
