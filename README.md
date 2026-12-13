@@ -29,6 +29,10 @@ a discovery surface with byte-identical tags.
 | Verification | source and destination digests compared after every copy; mismatch fails the run |
 | Receipt | `mirror-receipt.json` + `receipt.jsonl` uploaded per run (90 days) |
 
+## Scope and data boundary
+
+This one-purpose repository mirrors the canonical, provenance-attested images in `ghcr.io/szl-holdings/*` to `docker.io/szlholdings/*` by digest-preserving copy. GHCR remains the source of truth; Docker Hub is a discovery surface with byte-identical tags. The excerpt does not state whether the repository is non-clinical or synthetic-only, or whether it accepts patient data, PHI, or clinical records; these properties are UNKNOWN.
+
 ## Current status
 
 Measured 2026-11-06: **nothing has been mirrored, because Docker Hub rejects the stored
@@ -127,6 +131,14 @@ The org `.github` repository enforces a static control-plane effect boundary tha
 workflows by design (PR #820 there was denied with `WORKFLOW_DECLARATION_MISSING` and closed). A mirror
 job with an external write and a registry credential belongs behind its own repository boundary with
 repository-scoped secrets, not inside the org trust root.
+
+## What this is NOT
+
+- It is not the image source of truth; GHCR remains the source of truth.
+- It does not mirror per-commit `sha-*` tags, codename images (`rosie`, `sentra`, `amaru`), or `bundles-staging/*`.
+- Without the two repository secrets, it does not mirror anything or claim mirroring; it logs a warning, uploads a `SETUP_REQUIRED` receipt, and exits 0.
+- It does not continue to the mirror loop after authentication failure, and a source/destination digest mismatch fails the run.
+- As measured on 2026-11-06, it had mirrored nothing because Docker Hub rejected the stored credentials; the `szlholdings` Docker Hub organization had 0 repositories.
 
 ## License
 
