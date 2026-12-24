@@ -22,4 +22,4 @@ jobs:
       id-token: write
     # No `secrets: inherit`: the reusable workflow at this SHA declares and reads no secrets,
     # and this repository's only secrets are the Docker Hub pair the mirror job uses.
-    uses: szl-holdings/.github/.github/workflows/reusable-scorecard.yml@5285a7529470320e75ee270b4240965adf43d00f
+    uses: szl-holdings/.github/.github/workflows/reusable-scorecard.yml@da8a542c296ab410533c78da5cfa31bdd9460626
